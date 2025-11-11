@@ -1,5 +1,7 @@
 package edu.colorado.csci3155.project2
 
+import java.awt.Polygon
+
 object Interpreter {
 
     def binaryExprEval(expr: Expr, expr1: Expr, env: Environment)(fun: (Value, Value) => Value): Value = {
@@ -13,67 +15,195 @@ object Interpreter {
         case ConstBool(b) => BoolValue(b)
         case Ident(s) => env.lookup(s)
         /* TODO: Implement hline */ 
-        case HLine(len_expr) => {???}
+        case HLine(len_expr) => {
+            val len = evalExpr(len_expr, env)
+            len match {
+                case NumValue(x) => {
+                    val lst = List((-x/2.0, 0.0), (x/2.0, 0.0))
+                    val poly = edu.colorado.csci3155.project2.Polygon(lst)
+                    val canvas = new MyCanvas(List(poly))
+                    FigValue(canvas)
+                }
+                case _ => throw new IllegalArgumentException("non-numeric value")
+            }
+        }
          /* TODO: Implement vline */ 
-        case VLine(len_expr) => {???}
+        case VLine(len_expr) => {
+            val len = evalExpr(len_expr, env)
+            len match {
+                case NumValue(x) => {
+                    val lst = List((0.0, -x/2.0), (0.0, x/2.0))
+                    val poly = edu.colorado.csci3155.project2.Polygon(lst)
+                    val canvas = new MyCanvas(List(poly))
+                    FigValue(canvas)
+                }
+                case _ => throw new IllegalArgumentException("non-numeric value")
+            }
+        }
          /* TODO: Implement triangle*/ 
-        case EquiTriangle(len_expr) => {???}
+        case EquiTriangle(len_expr) => {
+            val len = evalExpr(len_expr, env)
+            len match {
+                case NumValue(x) => {
+                    val height = x * math.sqrt(3) / 2
+                    val lst = List((-x/2, 0.0), (x/2, 0.0), (0.0, height))
+                    val poly = edu.colorado.csci3155.project2.Polygon(lst)
+                    val canvas = new MyCanvas(List(poly))
+                    FigValue(canvas)
+                }
+                case _ => throw new IllegalArgumentException("non-numeric value")
+            }
+        }
          /* TODO: Implement rectangle */ 
-        case Rectangle(len_expr) => {???}
+        case Rectangle(len_expr) => {
+            val len = evalExpr(len_expr, env)
+            len match {
+                case NumValue(x) => {
+                    val lst = List((-x/2, -x/2), (x/2, -x/2), (x/2, x/2), (-x/2, x/2))
+                    val poly = edu.colorado.csci3155.project2.Polygon(lst)
+                    val canvas = new MyCanvas(List(poly))
+                    FigValue(canvas)
+                }
+                case _ => throw new IllegalArgumentException("non-numeric value")
+            }
+        }
          /* TODO: Implement circle */ 
-        case Circle(rad_expr) => {???}
+        case Circle(rad_expr) => {
+            val rad = evalExpr(rad_expr, env)
+            rad match {
+                case NumValue(x) => {
+                    val center = (0.0, 0.0)
+                    val circle = MyCircle(center, x)
+                    val canvas = new MyCanvas(List(circle))
+                    FigValue(canvas)
+                }
+                case _ => throw new IllegalArgumentException("non-numeric value")
+            }
+        }
 
         // Figure operators 
 
         case Overlay(e1, e2) => {
             /* TODO: implement overlay of one figure on top of another */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas_1), FigValue(canvas_2)) => {
+                    val overlapped = canvas_1.overlap(canvas_2)
+                    FigValue(overlapped)
+                }
+                case _ => throw new IllegalArgumentException("need 2 figures")
+            }
         }
 
         case Rotate(e1, e2) => {
             /* TODO: Implement rotation of figure by an angle */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas_1), NumValue(angle)) => {
+                    val rotated = canvas_1.rotate(angle)
+                    FigValue(rotated)
+                }
+                case _ => throw new IllegalArgumentException("need 2 args")
+            }
         }
 
         case HConcat(e1, e2) => {
             /* TODO: Implement placeRight */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas_1), FigValue(canvas_2)) => {
+                    val right = canvas_1.placeRight(canvas_2)
+                    FigValue(right)
+                }
+                case _ => throw new IllegalArgumentException("need 2 figures")
+            }
         }
         case VConcat(e1, e2) => {
             /* TODO: Implement placeTop */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas_1), FigValue(canvas_2)) => {
+                    val top = canvas_1.placeTop(canvas_2)
+                    FigValue(top)
+                }
+                case _ => throw new IllegalArgumentException("need 2 figures")
+            }
         }
 
         case Scale(e1, e2) => {
             /* TODO: Implement scale */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas), NumValue(scaler)) => {
+                    val scaled = canvas.scale(scaler)
+                    FigValue(scaled)
+                }
+                case _ => throw new IllegalArgumentException("need 2 args")
+            }
         }
 
         case Translate(e1, e2) => {
              /* TODO: Implement translate */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            (v_1, v_2) match {
+                case (FigValue(canvas), PairValue((NumValue(x), NumValue(y)))) => {
+                    val translated = canvas.translate(x, y)
+                    FigValue(translated)
+                }
+                case _ => throw new IllegalArgumentException("need 2 args")
+            }
         }
 
         case ReflectX(e) => {
              /* TODO: Implement reflection about x axis */
-            ???
+            val v = evalExpr(e, env)
+            v match {
+                case FigValue(canvas) => {
+                    val reflected = canvas.reflectX
+                    FigValue(reflected)
+                }
+                case _ => throw new IllegalArgumentException("need a figure")
+            }
         }
         case ReflectY(e) => {
             /* TODO: Implement reflection about y axis */
-            ???
+            val v = evalExpr(e, env)
+            v match {
+                case FigValue(canvas) => {
+                    val reflected = canvas.reflectY
+                    FigValue(reflected)
+                }
+                case _ => throw new IllegalArgumentException("need a figure")
+            }
         }
 
         case Pair(e1, e2) => {
             /* TODO: Make a pair out of the values obtained by evaluating e1, e2 */
-            ???
+            val v_1 = evalExpr(e1, env)
+            val v_2 = evalExpr(e2, env)
+            PairValue((v_1, v_2))
         } 
         case PairFirst(e) => {
             /* TODO: extract first component of a pair */
-            ???
+            val v = evalExpr(e, env)
+            v match {
+                case PairValue((first, second)) => first
+                case _ => throw new IllegalArgumentException("PairFirst needs pair")
+            }
         } 
         case PairSecond(e) => {
             /* TODO: extract second component from a pair */
-            ???
+            val v = evalExpr(e, env)
+            v match {
+                case PairValue((first, second)) => second
+                case _ => throw new IllegalArgumentException("PairSecond needs pair")
+            }
         } 
 
 

@@ -1,49 +1,25 @@
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:67:12 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m67 |[0m            [33mcase[0m e1 ~ Some([31m"&&"[0m ~ e2) => And(e1, e2)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m            ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            [33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            It would fail on pattern case: Parsers.this.~(_, Some(_))[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:78:12 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m78 |[0m            [33mcase[0m e1~Some([31m">="[0m~e2) => Geq(e1, e2)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m            ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            [33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            It would fail on pattern case: Parsers.this.~(_, Some(_))[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:90:12 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m90 |[0m            [33mcase[0m e1 ~ Some([31m"->"[0m ~ e2) => Translate(e1, e2)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m            ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            [33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m            It would fail on pattern case: Parsers.this.~(_, Some(_))[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:102:12 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m102 |[0m            [33mcase[0m e1 ~ Some([31m"**"[0m ~ e2) => Scale(e1, e2)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m            ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m            [33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m            It would fail on pattern case: Parsers.this.~(_, Some(_))[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:117:12 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m117 |[0m            [33mcase[0m e1 ~[31m","[0m~e2 => Pair(e1, e2)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m            ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mIt would fail on pattern case: Parsers.this.~(edu.colorado.csci3155.project2.Expr ~ String(_, _), _)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/LettuceParser.scala:121:14 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m121 |[0m              [33mcase[0m [31m"rectangle"[0m~e => Rectangle(e)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m              ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m              [33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m              It would fail on pattern case: Parsers.this.~(_, _)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m6 warnings found[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/Interpreter.scala:194:31 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m194 |[0m            [33mval[0m [36mv_1[0m = evalExpr(e1, env)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                               ^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                               Not found: e1 - did you mean eq?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/Interpreter.scala:195:31 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m195 |[0m            [33mval[0m [36mv_2[0m = evalExpr(e2, env)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                               ^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                               Not found: e2 - did you mean eq?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/Interpreter.scala:203:31 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m203 |[0m            [33mval[0m [36mv_1[0m = evalExpr(e1, env)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                               ^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                               Not found: e1 - did you mean eq?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: /Users/liamford/Documents/classes/fall_2025/csci3155/project2_student/src/main/scala/edu/colorado/csci3155/project2/Interpreter.scala:204:31 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m204 |[0m            [33mval[0m [36mv_2[0m = evalExpr(e2, env)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                               ^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                               Not found: e2 - did you mean eq?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0mfour errors found[0m

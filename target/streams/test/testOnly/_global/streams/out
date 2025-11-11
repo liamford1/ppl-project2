@@ -1,0 +1,42 @@
+[debug] Running TaskDef(edu.colorado.csci3155.project2.InterpreterTests, org.scalatest.tools.Framework$$anon$1@318a57ec, false, [SuiteSelector])
+[debug] Running TaskDef(edu.colorado.csci3155.project2.CanvasTests, org.scalatest.tools.Framework$$anon$1@318a57ec, false, [SuiteSelector])
+[debug] Running TaskDef(edu.colorado.csci3155.project2.OperatorTests, org.scalatest.tools.Framework$$anon$1@318a57ec, false, [SuiteSelector])
+[info] CanvasTests:
+[info] - Test Bounding Box with Polygon 
+[info] - Test Bounding Box with Circle 
+[info] - Test Bounding Box with two circles and one polygon
+[info] - Test Overlap of two figures
+[info] - Test Place Right
+[info] - Test Place Right2
+[info] - Test Place Right3
+[info] - Test Place Top
+[info] - Test Place Top2
+[info] - Test Place Top3
+[info] - Test Rotate
+[info] - Test Translate
+[info] - test reflection #1
+[info] - test reflection #2
+[info] OperatorTests:
+[info] - Simple Circle
+[info] - Simple Triangle
+[info] - Simple Rectangle
+[info] - Simple Line
+[info] - Overlap Operator Test
+[info] - Place Right Operator Test
+[info] - Place Top Test
+[info] InterpreterTests:
+[info] - Program 1
+[info] - Program 2
+[info] - Program 3
+[info] - Serpinski
+[info] - Mandala
+[info] - Petals
+[info] Run completed in 162 milliseconds.
+[info] Total number of tests run: 27
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 27, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[debug] Passed tests:
+[debug] 	edu.colorado.csci3155.project2.InterpreterTests
+[debug] 	edu.colorado.csci3155.project2.OperatorTests
+[debug] 	edu.colorado.csci3155.project2.CanvasTests
